@@ -9,7 +9,7 @@ type WeatherDisplayProps = {
 const WeatherDisplay: React.FC<WeatherDisplayProps> = ({ city, temperature, condition}) => {
     return (
         <div>
-            <h2>Värdret i {city}</h2>
+            <h2>Vädret i {city}</h2>
             <p>Temperatur: {temperature}°C</p>
             <p>Väder: {condition}</p>
         </div>

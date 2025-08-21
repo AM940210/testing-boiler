@@ -6,8 +6,25 @@ describe('WeatherApp', () => {
     it("should display weather information for Stockholm", () => {
         render(<WeatherApp />);
 
-        expect(screen.getByText('Vädret i Stockholm')).toBeInTheDocument();
-        expect(screen.getByText('Temperatur: 22°C')).toBeInTheDocument();
-        expect(screen.getByText('Väder: Soligt')).toBeInTheDocument();
+        expect(
+            screen.getByText((_, element) =>
+                element !== null &&
+                element.textContent?.replace(/\s+/g, ' ').trim() === 'Vädret i Stockholm'
+            )
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByText((_, element) =>
+                element !== null &&
+                element.textContent?.replace(/\s+/g, ' ').trim() === 'Temperatur: 22°C'
+            )
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByText((_, element) =>
+                element !== null &&
+                element.textContent?.replace(/\s+/g, ' ').trim() === 'Väder: Soligt'
+            )
+        ).toBeInTheDocument();
     }); 
 });
