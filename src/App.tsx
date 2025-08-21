@@ -1,11 +1,9 @@
-import CounterButton from "./components/CounterButton";
+import WeatherApp from "./components/WeatherApp";
 
 function App() {
   return (
     <div>
-      <h1>Vite + React</h1>
-
-      <CounterButton />
+      <WeatherApp />
     </div>
   );
 }
