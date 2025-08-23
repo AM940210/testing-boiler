@@ -1,30 +1,57 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from "vitest";
+import { render, screen, cleanup } from '@testing-library/react';
+import { describe, expect, it, vi, afterEach } from "vitest";
 import WeatherApp from './WeatherApp';
 
+
 describe('WeatherApp', () => {
-    it("should display weather information for Stockholm", () => {
+    afterEach(() => {
+        vi.clearAllMocks();
+        cleanup();
+    });
+
+    it("should display weather information for Stockholm", async () => {
+        window.fetch = vi.fn(() =>
+            Promise.resolve({
+                ok: true,
+                json: () => Promise.resolve({
+                    name: "Stockholm",
+                    main: { temp: 22 },
+                    weather: [{ description: "Soligt" }]
+                })
+            })
+        ) as any;
+
         render(<WeatherApp />);
+    
+        expect(await screen.findByText('Vädret i Stockholm')).toBeInTheDocument();
+        expect(await screen.findByText('Temperatur: 22°C')).toBeInTheDocument();
+        expect(await screen.findByText('Väder: Soligt')).toBeInTheDocument();
+    });
+    
+    it("should show a loading message while fetching weather data", () => {
+        // Simulate pending fetch
+        window.fetch = vi.fn(() => new Promise(() => {})) as any;
 
-        expect(
-            screen.getByText((_, element) =>
-                element !== null &&
-                element.textContent?.replace(/\s+/g, ' ').trim() === 'Vädret i Stockholm'
-            )
-        ).toBeInTheDocument();
+        render(<WeatherApp />);
+        expect(screen.getByText("Laddar väder...")).toBeInTheDocument();
+    });
 
-        expect(
-            screen.getByText((_, element) =>
-                element !== null &&
-                element.textContent?.replace(/\s+/g, ' ').trim() === 'Temperatur: 22°C'
-            )
-        ).toBeInTheDocument();
+    it("should display an error message when the API call fails", async () => {
+        window.fetch = vi.fn(() => Promise.reject(new Error("Network error"))) as any;
 
-        expect(
-            screen.getByText((_, element) =>
-                element !== null &&
-                element.textContent?.replace(/\s+/g, ' ').trim() === 'Väder: Soligt'
-            )
-        ).toBeInTheDocument();
-    }); 
+        render(<WeatherApp />);
+        expect(await screen.findByText(/Fel:/)).toBeInTheDocument();
+    });
+
+    it("should handle API returning malformed data", async () => {
+        window.fetch = vi.fn(() =>
+            Promise.resolve({
+                ok: true,
+                json: () => Promise.resolve({}) // Missing fields
+            })
+        ) as any;
+
+        render(<WeatherApp />);
+        expect(await screen.findByText(/Fel:/)).toBeInTheDocument();
+    });
 });

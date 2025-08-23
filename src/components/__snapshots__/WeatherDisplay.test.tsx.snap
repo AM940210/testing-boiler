@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`WeatherDisplay > matches the snapshot 1`] = `
+<div>
+  <div>
+    <h2>
+      Vädret i 
+      Malmö
+    </h2>
+    <p>
+      Temperatur: 
+      20
+      °C
+    </p>
+    <p>
+      Väder: 
+      Mölnigt
+    </p>
+  </div>
+</div>
+`;
