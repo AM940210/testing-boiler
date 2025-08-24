@@ -1,6 +1,9 @@
 import React, {useEffect, useState } from "react";
 import WeatherDisplay from "./WeatherDisplay";
 
+// OpenWeatherMap API_KEY här (endast en rad, utan kommentar). API-nyckeln ska ligga på en rad och vara inom citattecken.
+const API_KEY = "da5260e008cd65a1b07b3d94f9c75ab1";
+
 const WeatherApp: React.FC = () => {
     const [weatherData, setWeatherData] = useState<any>(null);
     const [loading, setLoading] = useState(true);
@@ -9,7 +12,9 @@ const WeatherApp: React.FC = () => {
     useEffect(() => {
         const fetchWeather = async () => {
             try {
-                const res = await fetch("https://api.example.com/weather"); // You can replace with a mock URL
+                const res = await fetch(
+                    `https://api.openweathermap.org/data/2.5/weather?q=Stockholm&units=metric&lang=se&appid=${API_KEY}`
+                );
                 const data = await res.json();
 
                 // Check if required fields exist
@@ -19,7 +24,7 @@ const WeatherApp: React.FC = () => {
 
                 setWeatherData({
                     city: data.name,
-                    temperature: data.main.temp,
+                    temperature: Math.round(data.main.temp),
                     condition: data.weather[0].description,
                 });
             } catch (err: any) {
