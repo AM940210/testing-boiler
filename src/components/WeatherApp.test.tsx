@@ -23,7 +23,7 @@ describe('WeatherApp', () => {
 
         render(<WeatherApp />);
     
-        expect(await screen.findByText('Vädret i Stockholm')).toBeInTheDocument();
+        expect(await screen.findByText('Vädret: i Stockholm')).toBeInTheDocument();
         expect(await screen.findByText('Temperatur: 22°C')).toBeInTheDocument();
         expect(await screen.findByText('Väder: Soligt')).toBeInTheDocument();
     });
@@ -53,5 +53,16 @@ describe('WeatherApp', () => {
 
         render(<WeatherApp />);
         expect(await screen.findByText(/Fel:/)).toBeInTheDocument();
+    });
+
+    it('should display an error message when API returns malformed data', async () => {
+        globalThis.fetch = vi.fn(() =>
+            Promise.resolve({
+                json: () => Promise.resolve({ name: "Stokholm" }), // missing main.temp and weather[0].description
+            })
+        ) as any;
+
+        render(<WeatherApp />);
+        expect(await screen.findByText('Fel: Kunde inte hämta väderdata.')).toBeInTheDocument();
     });
 });

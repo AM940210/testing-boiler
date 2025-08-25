@@ -41,8 +41,24 @@ const WeatherApp: React.FC = () => {
     if (error) return <p>{error}</p>;
 
     return (
-        <div>
-            <h1>Weather App</h1>
+        <div className="weather-container">
+            <button
+                style={{
+                    position: "absolute",
+                    top: 16,
+                    right: 16,
+                    fontSize: "32px",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer"
+                }}
+                aria-label="Lägg till stad"
+                onClick={() => alert("Lägg till stad-funktion kommer här!")}
+            >+</button>
+            <div className="weather-header">
+               <h1>Weather App</h1> 
+            </div>
+            
             {weatherData && (
                 <WeatherDisplay
                     city={weatherData.city}

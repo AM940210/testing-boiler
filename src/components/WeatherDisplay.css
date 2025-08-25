@@ -1,0 +1,26 @@
+.weather-container {
+    width: 400px;
+    height: 400px;
+    background-color: #bcdef0;
+    padding: 10px;
+    border-radius: 0.5rem;
+    position: relative;
+}
+
+.weather-header {
+    border-bottom: 1px solid black;
+}
+
+.weather-header h1 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.weather-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
